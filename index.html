@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ransomware</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#050505;
+    color:#ff2b2b;
+    overflow:hidden;
+}
+
+.screen{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+}
+
+.logo{
+    position:absolute;
+    top:20px;
+    left:20px;
+    width:70px;
+    height:70px;
+    border-radius:20px;
+    overflow:hidden;
+    border:3px solid red;
+    box-shadow:0 0 20px red;
+}
+
+.logo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+h1{
+    font-size:45px;
+    text-shadow:0 0 20px red;
+    margin-bottom:20px;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:0.4;}
+}
+
+.warning{
+    color:#fff;
+    max-width:800px;
+    line-height:1.8;
+    font-size:18px;
+    margin-bottom:25px;
+}
+
+.timer{
+    font-size:35px;
+    margin-bottom:25px;
+    color:yellow;
+    text-shadow:0 0 15px yellow;
+}
+
+input{
+    padding:15px;
+    width:280px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    font-size:20px;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+button{
+    padding:15px 30px;
+    border:none;
+    background:red;
+    color:white;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+    box-shadow:0 0 20px red;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#screen2{
+    display:none;
+    background:black;
+}
+
+.scary-text{
+    font-size:55px;
+    color:red;
+    text-shadow:0 0 20px red;
+    animation:shake 0.2s infinite;
+}
+
+@keyframes shake{
+    0%{transform:translate(2px,0);}
+    50%{transform:translate(-2px,0);}
+    100%{transform:translate(2px,0);}
+}
+
+.note{
+    color:white;
+    margin-top:30px;
+    font-size:20px;
+}
+</style>
+</head>
+<body>
+
+<!-- AUDIO -->
+<audio id="sirine" autoplay loop>
+<source src="https://files.catbox.moe/wjjie5.mp4">
+</audio>
+
+<!-- SCREEN 1 -->
+<div class="screen" id="screen1">
+
+<div class="logo">
+<img src="https://files.catbox.moe/apy9qt.jpg">
+</div>
+
+<h1>⚠ SISTEM ANDA DAN DATA TELAH DIRETASN
+/TERKUNCI⚠</h1>
+
+<div class="warning">
+BAYAR TEBUSAN 500K <b>DI REKENING INI 086282528252</b>.<br>
+BAYAR LAH SEBELUM HITUNGAN MUNDUR TELAT BAYAR DATA ANDA DAN SISTEM ANDA TERKUNCI.<br><br>
+
+<b>Cara Mencegah:</b><br>
+• Backup data rutin<br>
+• Jangan klik link sembarangan<br>
+• Update antivirus & sistem<br>
+• Gunakan password kuat
+</div>
+
+<div class="timer" id="timer">24:00:00</div>
+
+<input type="password" id="pass" placeholder="Masukkan kode edukasi">
+<button onclick="unlock()">UNLOCK</button>
+
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="screen2">
+<div class="scary-text">
+HEI ANTEK ANTEK ASING...!!
+</div>
+
+<div class="note"MAKANYA JANGAN ASAL PENCET LINK WOK WKWKWKWK.<br>
+MAMPUS LU.
+</div>
+</div>
+
+<script>
+/* countdown 24 jam */
+let duration = 24 * 60 * 60;
+
+function updateTimer(){
+    let h = Math.floor(duration / 3600);
+    let m = Math.floor((duration % 3600)/60);
+    let s = duration % 60;
+
+    document.getElementById("timer").innerHTML =
+        String(h).padStart(2,'0') + ":" +
+        String(m).padStart(2,'0') + ":" +
+        String(s).padStart(2,'0');
+
+    duration--;
+
+    if(duration < 0){
+        duration = 24 * 60 * 60;
+    }
+}
+
+setInterval(updateTimer,1000);
+
+/* unlock */
+function unlock(){
+    let pass = document.getElementById("pass").value;
+
+    if(pass === "1945"){
+        document.getElementById("screen1").style.display="none";
+        document.getElementById("screen2").style.display="flex";
+    }else{
+        alert("Kode salah!");
+    }
+}
+
+/* autoplay retry */
+window.onload = function(){
+    let audio = document.getElementById("sirine");
+    audio.play().catch(()=>{});
+}
+</script>
+
+</body>
+</html>
